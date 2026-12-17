@@ -1,0 +1,131 @@
+version: 2
+
+models:
+  - name: dim_team
+    columns:
+      - name: team_id
+        tests: [unique, not_null]
+      - name: team_name
+        tests: [not_null]
+
+  - name: dim_player
+    columns:
+      - name: player_id
+        tests: [unique, not_null]
+      - name: player_name
+        tests: [not_null]
+
+  - name: dim_match
+    columns:
+      - name: match_id
+        tests: [unique, not_null]
+      - name: home_team_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_team')
+                field: team_id
+      - name: away_team_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_team')
+                field: team_id
+
+  - name: fact_shot
+    columns:
+      - name: shot_id
+        tests: [unique, not_null]
+      - name: match_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_match')
+                field: match_id
+      - name: team_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_team')
+                field: team_id
+      - name: player_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_player')
+                field: player_id
+      - name: game_state
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["leading", "drawing", "trailing", "shootout"]
+      - name: chance_origin
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["open_play", "corner", "free_kick", "penalty", "shootout"]
+      - name: setup_type
+        tests:
+          - accepted_values:
+              arguments:
+                values: ["pass", "carry", "goalkeeper", "rebound"]
+      - name: setup_player_id
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_player')
+                field: player_id
+      - name: pass_height
+        tests:
+          - accepted_values:
+              arguments:
+                values: ["Ground Pass", "Low Pass", "High Pass"]
+
+  - name: fact_team_match
+    columns:
+      - name: match_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_match')
+                field: match_id
+      - name: team_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_team')
+                field: team_id
+      - name: opponent_team_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_team')
+                field: team_id
+
+  - name: fact_fixture
+    description: Upcoming fixtures from football-data.org. Names are that provider's names. There is no team id to join to StatsBomb.
+    columns:
+      - name: fixture_id
+        tests: [unique, not_null]
+      - name: kickoff_at
+        tests: [not_null]
+      - name: status
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["SCHEDULED", "TIMED", "IN_PLAY"]
+      - name: home_team_name
+        tests: [not_null]
+      - name: away_team_name
+        tests: [not_null]

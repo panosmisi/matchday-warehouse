@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: matchday-postgres
+    environment:
+      POSTGRES_USER: matchday
+      POSTGRES_PASSWORD: matchday
+      POSTGRES_DB: matchday
+    ports:
+      - "5433:5432"
+    volumes:
+      - matchday_postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U matchday -d matchday"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+      start_period: 3s
+
+volumes:
+  matchday_postgres:

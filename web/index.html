@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Matchday</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="masthead">
+    <p class="kicker">Matchday</p>
+    <h1 id="competition">Loading the mart…</h1>
+    <p class="deck">One row per team, per match.</p>
+    <p id="meta" class="meta"></p>
+    <div id="fixtures" class="fixtures" hidden></div>
+  </header>
+
+  <div class="layout">
+    <div class="team-rail">
+      <p class="nav-label">Teams</p>
+      <nav id="teams" aria-label="Teams"></nav>
+    </div>
+    <main id="sheet">
+      <p class="empty">Select a team.</p>
+    </main>
+  </div>
+
+  <footer>
+    <span>Event data: StatsBomb</span>
+    <span id="fixture-credit" hidden>Fixtures: football-data.org</span>
+    <span class="legend"><i class="swatch swatch-open"></i> Open play <i class="swatch swatch-set"></i> Set piece</span>
+  </footer>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

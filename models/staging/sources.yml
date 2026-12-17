@@ -1,0 +1,10 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    tables:
+      - name: statsbomb_event
+      - name: statsbomb_match
+      - name: statsbomb_lineup
+      - name: football_data_fixture
