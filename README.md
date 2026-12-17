@@ -4,6 +4,8 @@ ELT pipeline for public football data. StatsBomb open data is saved as files, lo
 
 World Cup 2022 is the configured competition: 64 matches, shot-level xG, and one row per team per match. A stage-by-stage technical guide, written in Greek, is in `TECHNICAL_GUIDE.md`.
 
+![Match sheet for one team](docs/preview.png)
+
 ## Architecture
 
 ```text
